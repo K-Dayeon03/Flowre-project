@@ -33,11 +33,18 @@ const SIZE_STYLES: Record<ButtonSize, ViewStyle> = {
   lg: { minHeight: 52, paddingHorizontal: Spacing.lg },
 };
 
+/**
+ * 버튼 변형별 색상
+ * - primary   : 브랜드 블루 캡슐. 화면당 핵심 액션 1개에만 사용 권장
+ * - secondary : 옅은 회색 캡슐. 보조 액션(취소, 닫기 등)
+ * - danger    : 삭제 등 되돌릴 수 없는 액션
+ * - ghost     : 테두리만 있는 텍스트형 액션
+ */
 const VARIANT_STYLES: Record<ButtonVariant, { backgroundColor: string; borderColor: string; textColor: string }> = {
-  primary: { backgroundColor: Colors.primary500, borderColor: Colors.primary500, textColor: Colors.white },
-  secondary: { backgroundColor: Colors.gray100, borderColor: Colors.gray100, textColor: Colors.gray800 },
+  primary: { backgroundColor: Colors.primary500, borderColor: Colors.primary500, textColor: Colors.onPrimary },
+  secondary: { backgroundColor: Colors.surfaceStrong, borderColor: Colors.surfaceStrong, textColor: Colors.textPrimary },
   danger: { backgroundColor: Colors.danger, borderColor: Colors.danger, textColor: Colors.white },
-  ghost: { backgroundColor: Colors.transparent, borderColor: Colors.primary500, textColor: Colors.primary500 },
+  ghost: { backgroundColor: Colors.transparent, borderColor: Colors.border, textColor: Colors.textPrimary },
 };
 
 /** 앱 전체에서 쓰는 Pressable 기반 버튼입니다. loading, disabled, icon, size, variant를 지원합니다. */
@@ -99,7 +106,7 @@ export default function Button({
 const styles = StyleSheet.create({
   button: {
     minWidth: MIN_TOUCH_SIZE,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

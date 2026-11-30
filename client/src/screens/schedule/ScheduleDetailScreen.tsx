@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   typeChip: {
     paddingHorizontal: Spacing.sm,
     paddingVertical: 3,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
   },
   typeText: { fontSize: FontSize.xs, fontWeight: '600' },
   statusChip: {
@@ -234,12 +234,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: Spacing.sm,
     paddingVertical: 3,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     gap: 5,
   },
   statusDot: { width: 6, height: 6, borderRadius: 3 },
   statusText: { fontSize: FontSize.xs, fontWeight: '700' },
-  title: { fontSize: FontSize.xl, fontWeight: '900', color: Colors.textPrimary, lineHeight: 28 },
+  title: { fontSize: FontSize.xl, fontWeight: '700', color: Colors.textPrimary, lineHeight: 28 },
   dueText: { fontSize: FontSize.xs, color: Colors.textSecondary },
   metaCard: {
     backgroundColor: Colors.surface,
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
   descText: { fontSize: FontSize.md, color: Colors.textPrimary, lineHeight: 24 },
   deleteBtn: {
     height: 44,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.error + '10',
     borderWidth: 1,
     borderColor: Colors.error + '35',
@@ -290,12 +290,12 @@ const styles = StyleSheet.create({
   },
   completeBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  completeBtnText: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
+  completeBtnText: { color: Colors.onPrimary, fontSize: FontSize.md, fontWeight: '700' },
   doneLabel: {
     backgroundColor: Colors.success + '15',
     borderRadius: Radius.md,

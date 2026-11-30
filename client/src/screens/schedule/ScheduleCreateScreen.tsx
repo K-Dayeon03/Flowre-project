@@ -140,7 +140,7 @@ export default function ScheduleCreateScreen() {
           activeOpacity={0.85}
         >
           {loading ? (
-            <ActivityIndicator color={Colors.textPrimary} />
+            <ActivityIndicator color={Colors.onPrimary} />
           ) : (
             <Text style={styles.submitBtnText}>스케줄 등록</Text>
           )}
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
   typeBtn: {
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surfaceMuted,
@@ -232,16 +232,16 @@ const styles = StyleSheet.create({
   },
   submitBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',
   },
   submitBtnDisabled: { opacity: 0.6 },
-  submitBtnText: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
+  submitBtnText: { color: Colors.onPrimary, fontSize: FontSize.md, fontWeight: '700' },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    backgroundColor: Colors.overlay,
     justifyContent: 'center',
     alignItems: 'center',
     padding: Spacing.lg,

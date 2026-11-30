@@ -32,6 +32,6 @@ const styles = StyleSheet.create({
   },
   text: {
     color: Colors.textPrimary,
-    fontWeight: '900',
+    fontWeight: '700',
   },
 });

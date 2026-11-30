@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { HubSearchResult, HubSummary, hubApi } from '../../api/hubApi';
-import { Colors, FontSize, Radius, Shadow, Spacing } from '../../constants/theme';
+import { Colors, FontSize, Radius, Shadow, Spacing, NumberText } from '../../constants/theme';
 
 const TYPE_LABEL = {
   NOTICE: '공지',
@@ -174,8 +174,8 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     paddingBottom: Spacing.sm,
   },
-  kicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '800', letterSpacing: 1 },
-  title: { color: Colors.textPrimary, fontSize: FontSize.xxl, fontWeight: '900' },
+  kicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '600', letterSpacing: 1 },
+  title: { color: Colors.textPrimary, fontSize: FontSize.xxl, fontWeight: '700' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: Spacing.md, paddingBottom: 96, gap: Spacing.sm },
   stack: { gap: Spacing.md },
@@ -188,8 +188,8 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     ...Shadow.card,
   },
-  summaryLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '800' },
-  summaryValue: { color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '900', marginTop: 4 },
+  summaryLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '600' },
+  summaryValue: { ...NumberText, color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '700', marginTop: 4 },
   searchInput: {
     backgroundColor: Colors.surface,
     borderWidth: 1,
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     gap: Spacing.xs,
     ...Shadow.card,
   },
-  panelTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900', marginBottom: 4 },
+  panelTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '700', marginBottom: 4 },
   panelLine: { color: Colors.textSecondary, fontSize: FontSize.sm, lineHeight: 20 },
   resultRow: {
     backgroundColor: Colors.surface,
@@ -228,12 +228,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 5,
   },
-  typeBadgeText: { color: Colors.primary700, fontSize: FontSize.xs, fontWeight: '800' },
+  typeBadgeText: { color: Colors.primary700, fontSize: FontSize.xs, fontWeight: '600' },
   resultMain: { flex: 1, gap: 3 },
-  resultTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800' },
+  resultTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
   resultMeta: { color: Colors.textMuted, fontSize: FontSize.sm },
   emptyState: { alignItems: 'center', paddingVertical: 48, paddingHorizontal: Spacing.xl },
-  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800', marginBottom: 6 },
+  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600', marginBottom: 6 },
   emptyDesc: { color: Colors.textMuted, fontSize: FontSize.sm, textAlign: 'center', lineHeight: 20 },
 });
 

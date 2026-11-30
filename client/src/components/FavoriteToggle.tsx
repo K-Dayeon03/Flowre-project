@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   icon: {
     fontSize: 24,
     color: Colors.textMuted,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   iconActive: {
     color: Colors.warning,

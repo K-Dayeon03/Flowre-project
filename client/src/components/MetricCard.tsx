@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Colors, FontSize, Radius, Shadow, Spacing } from '../constants/theme';
+import { Colors, FontSize, NumberText, Radius, Shadow, Spacing, Typography } from '../constants/theme';
 
 interface MetricCardProps {
   /** 카드 제목 (예: "오늘 스케줄") */
@@ -16,16 +16,18 @@ interface MetricCardProps {
 }
 
 /**
- * KPI 요약 수치를 상단 컬러 라인과 함께 표시하는 메트릭 카드입니다.
+ * KPI 요약 수치를 표시하는 메트릭 카드입니다. (구분 색은 라벨 앞 점으로만 표시)
  * HomeScreen의 summaryRow에서 사용됩니다.
  */
 export default function MetricCard({ label, value, sub, color, onPress }: MetricCardProps) {
   const content = (
     <View style={styles.container}>
-      {/* 상단 3px 컬러 강조 라인 */}
-      <View style={[styles.accentLine, { backgroundColor: color }]} />
-      <Text style={[styles.value, { color }]}>{value}</Text>
-      <Text style={styles.label}>{label}</Text>
+      {/* 라벨 앞 작은 점으로 구분 색상만 표시하고, 수치는 잉크색 + 고정폭 숫자로 표시 */}
+      <View style={styles.labelRow}>
+        <View style={[styles.dot, { backgroundColor: color }]} />
+        <Text style={styles.label}>{label}</Text>
+      </View>
+      <Text style={[styles.value, NumberText]}>{value}</Text>
       {sub != null ? <Text style={styles.sub}>{sub}</Text> : null}
     </View>
   );
@@ -58,23 +60,27 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     ...Shadow.card,
   },
-  accentLine: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 3,
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.xs + 2,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: Radius.full,
   },
   value: {
     fontSize: FontSize.xxl,
-    fontWeight: '900',
-    marginTop: Spacing.xs,
+    fontWeight: '500',
+    color: Colors.textPrimary,
+    letterSpacing: Typography.letterSpacing.title,
+    marginTop: Spacing.sm,
   },
   label: {
     fontSize: FontSize.xs,
     color: Colors.textSecondary,
-    fontWeight: '700',
-    marginTop: 2,
+    fontWeight: '500',
   },
   sub: {
     fontSize: FontSize.xs,

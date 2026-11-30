@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontSize: FontSize.xl,
     color: Colors.textPrimary,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   screenCount: {
     color: Colors.textSecondary,
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
   },
   badges: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, flex: 1 },
   date: { color: Colors.textMuted, fontSize: FontSize.xs },
-  title: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
+  title: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '700' },
   contentText: {
     color: Colors.textSecondary,
     fontSize: FontSize.sm,
@@ -180,11 +180,11 @@ const styles = StyleSheet.create({
     bottom: Spacing.xl,
     width: 52,
     height: 52,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     ...Shadow.raised,
   },
-  fabText: { color: Colors.textPrimary, fontSize: 28, lineHeight: 32, fontWeight: '800' },
+  fabText: { color: Colors.onPrimary, fontSize: 28, lineHeight: 32, fontWeight: '600' },
 });

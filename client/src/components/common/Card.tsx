@@ -30,11 +30,11 @@ export default function Card({ children, padding = Spacing.lg, onPress, style }:
 
 const styles = StyleSheet.create({
   pressable: {
-    borderRadius: Radius.lg,
+    borderRadius: Radius.card,
   },
   card: {
     backgroundColor: Colors.surface,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.card,
     ...Shadows.card,
   },
 });

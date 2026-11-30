@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   },
   tabTextActive: {
     fontSize: FontSize.sm,
-    fontWeight: '800',
-    color: '#FFFFFF',
+    fontWeight: '600',
+    color: Colors.onPrimary,
   },
 });

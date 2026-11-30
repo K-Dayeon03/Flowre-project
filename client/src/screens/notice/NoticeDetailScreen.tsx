@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   badgeRow: { flexDirection: 'row', marginBottom: Spacing.sm },
   title: {
     fontSize: FontSize.xxl,
-    fontWeight: '900',
+    fontWeight: '700',
     color: Colors.textPrimary,
     lineHeight: 31,
   },
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
   editBtn: {
     flex: 1,
     height: 48,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.surface,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   deleteBtn: {
     flex: 1,
     height: 48,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.error + '12',
     borderWidth: 1,
     borderColor: Colors.error + '40',
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
     backgroundColor: Colors.surface,
   },
-  modalTitle: { fontSize: FontSize.md, fontWeight: '800', color: Colors.textPrimary },
+  modalTitle: { fontSize: FontSize.md, fontWeight: '600', color: Colors.textPrimary },
   modalCancel: { fontSize: FontSize.md, color: Colors.textSecondary },
   modalSave: { fontSize: FontSize.md, fontWeight: '700', color: Colors.accent },
   modalSaveDim: { opacity: 0.4 },

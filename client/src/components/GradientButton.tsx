@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, StyleProp, StyleSheet, Text, TouchableOpacity, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Colors, FontSize, Gradients, Radius, Shadow, Spacing } from '../constants/theme';
+import { Colors, FontSize, Gradients, Radius, Spacing } from '../constants/theme';
 
 interface GradientButtonProps {
   title: string;
@@ -11,7 +11,10 @@ interface GradientButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** flowre 브랜드 그라데이션을 사용하는 기본 액션 버튼입니다. */
+/**
+ * flowre 기본 액션(CTA) 버튼입니다.
+ * 이름은 호환을 위해 유지하지만, 단일 포인트 컬러 원칙에 따라 Gradients.brand 는 단색입니다.
+ */
 export default function GradientButton({ title, onPress, loading, disabled, style }: GradientButtonProps) {
   const inactive = disabled || loading;
   return (
@@ -22,7 +25,7 @@ export default function GradientButton({ title, onPress, loading, disabled, styl
       style={[styles.touchable, inactive && styles.disabled, style]}
     >
       <LinearGradient colors={Gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.gradient}>
-        {loading ? <ActivityIndicator color={Colors.textPrimary} /> : <Text style={styles.text}>{title}</Text>}
+        {loading ? <ActivityIndicator color={Colors.onPrimary} /> : <Text style={styles.text}>{title}</Text>}
       </LinearGradient>
     </TouchableOpacity>
   );
@@ -30,9 +33,9 @@ export default function GradientButton({ title, onPress, loading, disabled, styl
 
 const styles = StyleSheet.create({
   touchable: {
-    borderRadius: Radius.md,
+    // 주요 CTA: 캡슐(pill) 형태, 장식용 그림자 없음
+    borderRadius: Radius.pill,
     overflow: 'hidden',
-    ...Shadow.raised,
   },
   disabled: {
     opacity: 0.55,
@@ -45,9 +48,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.md,
-    fontWeight: '800',
-    letterSpacing: 0.2,
+    fontWeight: '600',
   },
 });

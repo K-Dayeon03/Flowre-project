@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { AttendanceRecord, attendanceApi } from '../../api/attendanceApi';
-import { Colors, FontSize, Radius, Shadow, Spacing } from '../../constants/theme';
+import { Colors, FontSize, Radius, Shadow, Spacing, NumberText } from '../../constants/theme';
 import { useAuthStore } from '../../store/useAuthStore';
 
 const STATUS_LABEL = {
@@ -174,16 +174,16 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     paddingBottom: Spacing.sm,
   },
-  kicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '800', letterSpacing: 1 },
-  title: { color: Colors.textPrimary, fontSize: FontSize.xxl, fontWeight: '900' },
+  kicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '600', letterSpacing: 1 },
+  title: { color: Colors.textPrimary, fontSize: FontSize.xxl, fontWeight: '700' },
   clockButton: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.lg,
     paddingVertical: Spacing.sm,
   },
   clockOutButton: { backgroundColor: Colors.danger },
-  clockButtonText: { color: Colors.white, fontSize: FontSize.md, fontWeight: '900' },
+  clockButtonText: { color: Colors.white, fontSize: FontSize.md, fontWeight: '700' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: Spacing.md, paddingBottom: 96, gap: Spacing.sm },
   summaryCard: {
@@ -195,8 +195,8 @@ const styles = StyleSheet.create({
     gap: 4,
     ...Shadow.card,
   },
-  summaryLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '800' },
-  summaryValue: { color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '900' },
+  summaryLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '600' },
+  summaryValue: { ...NumberText, color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '700' },
   summaryMeta: { color: Colors.textSecondary, fontSize: FontSize.sm },
   rowCard: {
     backgroundColor: Colors.surface,
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     ...Shadow.card,
   },
   rowMain: { flex: 1, gap: 3 },
-  rowTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800' },
+  rowTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
   rowMeta: { color: Colors.textMuted, fontSize: FontSize.sm },
   statusBadge: {
     borderWidth: 1,
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   },
   statusWorking: { backgroundColor: Colors.success50, borderColor: Colors.success + '55' },
   statusOff: { backgroundColor: Colors.surfaceMuted, borderColor: Colors.border },
-  statusText: { fontSize: FontSize.xs, fontWeight: '800' },
+  statusText: { fontSize: FontSize.xs, fontWeight: '600' },
   statusTextWorking: { color: Colors.success700 },
   statusTextOff: { color: Colors.textSecondary },
   minutesBox: {
@@ -229,9 +229,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 5,
   },
-  minutesText: { color: Colors.primary700, fontSize: FontSize.xs, fontWeight: '800' },
+  minutesText: { color: Colors.primary700, fontSize: FontSize.xs, fontWeight: '600' },
   emptyState: { alignItems: 'center', paddingVertical: 48, paddingHorizontal: Spacing.xl },
-  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800', marginBottom: 6 },
+  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600', marginBottom: 6 },
   emptyDesc: { color: Colors.textMuted, fontSize: FontSize.sm, textAlign: 'center', lineHeight: 20 },
 });
 
