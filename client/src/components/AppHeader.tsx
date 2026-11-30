@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
   },
   tabTextActive: {
     color: Colors.textPrimary,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   tabIndicator: {
     position: 'absolute',
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   searchIcon: {
     color: Colors.textMuted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   searchInput: {
     flex: 1,
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.xs,
     backgroundColor: Colors.accentLight,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     paddingHorizontal: Spacing.md,
@@ -289,11 +289,11 @@ const styles = StyleSheet.create({
   storeChipArrow: {
     color: Colors.textPrimary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(39, 48, 46, 0.32)',
+    backgroundColor: Colors.overlay,
     justifyContent: 'center',
     padding: Spacing.lg,
   },
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: FontSize.lg,
-    fontWeight: '900',
+    fontWeight: '700',
     color: Colors.textPrimary,
     marginBottom: Spacing.sm,
   },
@@ -332,12 +332,12 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
   },
-  storeOptionName: { fontSize: FontSize.md, fontWeight: '800', color: Colors.textPrimary },
+  storeOptionName: { fontSize: FontSize.md, fontWeight: '600', color: Colors.textPrimary },
   storeOptionCode: { fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: 2 },
   storeSelectedMark: {
     color: Colors.primary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   storeEmptyText: { color: Colors.textMuted, fontSize: FontSize.sm, marginTop: Spacing.sm },
   modalClose: {
@@ -348,6 +348,6 @@ const styles = StyleSheet.create({
   modalCloseText: {
     fontSize: FontSize.md,
     color: Colors.primary,
-    fontWeight: '800',
+    fontWeight: '600',
   },
 });

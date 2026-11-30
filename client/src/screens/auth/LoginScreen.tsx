@@ -18,6 +18,11 @@ import { extractStoreCode, getLoginRequiredError } from './loginValidation';
 import AppFooter from '../../components/AppFooter';
 import BrandWordmark from '../../components/BrandWordmark';
 
+/**
+ * 로그인 화면 전용 색상 매핑
+ * - 왼쪽 브랜드 패널은 다크 밴드(surfaceDark), 오른쪽 로그인 폼은 흰 카드로 대비를 줍니다.
+ * - 모든 값은 전역 토큰(Colors)을 참조합니다.
+ */
 const LoginColors = {
   page: Colors.background,
   surface: Colors.surface,
@@ -31,7 +36,6 @@ const LoginColors = {
   gray: Colors.textMuted,
   button: Colors.primary,
   buttonPressed: Colors.primaryDark,
-  shadow: 'rgba(34, 52, 55, 0.10)',
 };
 
 export default function LoginScreen() {
@@ -69,7 +73,7 @@ export default function LoginScreen() {
           <View style={[styles.authShell, isWide && styles.authShellWide]}>
             <View style={[styles.heroPanel, isWide && styles.heroPanelWide]}>
               <View style={styles.wordmarkFrame}>
-                <BrandWordmark size="hero" />
+                <BrandWordmark size="hero" onDark />
               </View>
               <Text style={styles.tagline}>일의 흐름을 하나로</Text>
               <Text style={styles.heroCopy}>입점 등록한 브랜드와 매장이 함께 쓰는 Flowre 업무 공간</Text>
@@ -121,7 +125,7 @@ export default function LoginScreen() {
                 onPress={handleLogin}
                 disabled={loading}
               >
-                {loading ? <ActivityIndicator color={Colors.textPrimary} /> : <Text style={styles.loginButtonText}>로그인</Text>}
+                {loading ? <ActivityIndicator color={Colors.onPrimary} /> : <Text style={styles.loginButtonText}>로그인</Text>}
               </TouchableOpacity>
             </View>
           </View>
@@ -156,16 +160,10 @@ const styles = StyleSheet.create({
   heroPanel: {
     minHeight: 260,
     justifyContent: 'center',
-    backgroundColor: LoginColors.surface,
-    borderRadius: Radius.xl,
-    borderWidth: 1,
-    borderColor: LoginColors.line,
-    padding: Spacing.xl,
-    shadowColor: LoginColors.shadow,
-    shadowOffset: { width: 0, height: 18 },
-    shadowOpacity: 0.18,
-    shadowRadius: 32,
-    elevation: 2,
+    // 다크 밴드: 브랜드 메시지 영역
+    backgroundColor: Colors.surfaceDark,
+    borderRadius: Radius.card,
+    padding: Spacing['2xl'],
   },
   heroPanelWide: {
     flex: 1.05,
@@ -178,29 +176,25 @@ const styles = StyleSheet.create({
   heroCopy: {
     maxWidth: 360,
     marginTop: Spacing.md,
-    color: LoginColors.muted,
+    color: Colors.onDarkMuted,
     fontSize: FontSize.md,
     lineHeight: 22,
-    fontWeight: '600',
+    fontWeight: '400',
   },
   tagline: {
-    marginTop: Spacing.sm,
-    color: LoginColors.ink,
-    fontSize: FontSize.xl,
-    fontWeight: '900',
+    marginTop: Spacing.base,
+    color: Colors.onDark,
+    fontSize: FontSize.hero,
+    fontWeight: '600',
+    letterSpacing: -0.6,
   },
   formCard: {
     gap: Spacing.md,
     backgroundColor: LoginColors.surfaceStrong,
-    borderRadius: Radius.xl,
+    borderRadius: Radius.card,
     borderWidth: 1,
     borderColor: LoginColors.line,
-    padding: Spacing.lg,
-    shadowColor: LoginColors.shadow,
-    shadowOffset: { width: 0, height: 18 },
-    shadowOpacity: 0.2,
-    shadowRadius: 30,
-    elevation: 2,
+    padding: Spacing.xl,
   },
   formCardWide: {
     flex: 0.78,
@@ -214,8 +208,9 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   formTitle: {
-    fontSize: FontSize.xl,
-    fontWeight: '900',
+    fontSize: FontSize.xxl,
+    fontWeight: '600',
+    letterSpacing: -0.4,
     color: LoginColors.ink,
   },
   formSub: {
@@ -243,13 +238,13 @@ const styles = StyleSheet.create({
   statusText: {
     color: LoginColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inputWrapper: { gap: Spacing.xs },
   label: {
     fontSize: FontSize.xs,
     color: LoginColors.muted,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   input: {
     backgroundColor: LoginColors.surfaceSoft,
@@ -269,23 +264,19 @@ const styles = StyleSheet.create({
   loginButton: {
     minHeight: 52,
     marginTop: Spacing.xs,
-    borderRadius: Radius.md,
+    // 주요 CTA: 캡슐(pill) 형태, 그림자 없음
+    borderRadius: Radius.pill,
     backgroundColor: LoginColors.button,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: LoginColors.shadow,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.28,
-    shadowRadius: 20,
-    elevation: 2,
   },
   loginButtonDisabled: {
     backgroundColor: LoginColors.buttonPressed,
     opacity: 0.68,
   },
   loginButtonText: {
-    color: Colors.textPrimary,
+    color: Colors.onPrimary,
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '600',
   },
 });

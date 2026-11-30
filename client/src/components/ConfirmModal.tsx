@@ -53,7 +53,7 @@ export default function ConfirmModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    backgroundColor: Colors.overlay,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: Spacing.xl,
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: FontSize.lg,
-    fontWeight: '800',
+    fontWeight: '600',
     color: Colors.textPrimary,
   },
   message: {
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   cancelBtn: {
     flex: 1,
     height: 44,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     justifyContent: 'center',
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   confirmBtn: {
     flex: 1,
     height: 44,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: Colors.primary,
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   confirmText: {
     fontSize: FontSize.sm,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
   },
   confirmTextDestructive: {
     color: Colors.error,

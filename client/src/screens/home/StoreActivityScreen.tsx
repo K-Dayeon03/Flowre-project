@@ -4,7 +4,7 @@ import {
   SafeAreaView, Alert, RefreshControl,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { Colors, FontSize, Spacing, Radius, Shadow } from '../../constants/theme';
+import { Colors, FontSize, Spacing, Radius, Shadow, NumberText } from '../../constants/theme';
 import { storeApi, StoreActivity } from '../../api/storeApi';
 import { useAuthStore } from '../../store/useAuthStore';
 
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontSize: FontSize.xl,
     color: Colors.textPrimary,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   summaryBadge: {
     backgroundColor: Colors.primary + '15',
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   cardTitleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   storeCode: { fontSize: FontSize.xs, color: Colors.textMuted, fontWeight: '700' },
-  storeName: { fontSize: FontSize.md, fontWeight: '800', color: Colors.textPrimary },
+  storeName: { fontSize: FontSize.md, fontWeight: '600', color: Colors.textPrimary },
   statusBadge: {
     paddingHorizontal: Spacing.sm,
     paddingVertical: 3,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   },
   metric: { flex: 1, alignItems: 'center', gap: 2 },
   metricLabel: { fontSize: 10, color: Colors.textMuted, fontWeight: '600' },
-  metricValue: { fontSize: FontSize.sm, color: Colors.textPrimary, fontWeight: '700' },
+  metricValue: { ...NumberText, fontSize: FontSize.sm, color: Colors.textPrimary, fontWeight: '700' },
   metricDivider: { width: 1, height: 28, backgroundColor: Colors.border },
 
 });

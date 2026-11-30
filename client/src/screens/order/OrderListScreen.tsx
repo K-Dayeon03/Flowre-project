@@ -15,7 +15,7 @@ import {
   View,
 } from 'react-native';
 import { useRoute } from '@react-navigation/native';
-import { Colors, FontSize, Radius, Shadow, Spacing } from '../../constants/theme';
+import { Colors, FontSize, Radius, Shadow, Spacing, NumberText } from '../../constants/theme';
 import { InventoryOrder, OrderStatus, orderApi } from '../../api/orderApi';
 import { useAuthStore } from '../../store/useAuthStore';
 
@@ -313,8 +313,8 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     paddingBottom: Spacing.sm,
   },
-  kicker: { fontSize: FontSize.xs, color: Colors.textMuted, fontWeight: '800', letterSpacing: 1 },
-  title: { fontSize: FontSize.xxl, fontWeight: '900', color: Colors.textPrimary },
+  kicker: { fontSize: FontSize.xs, color: Colors.textMuted, fontWeight: '600', letterSpacing: 1 },
+  title: { fontSize: FontSize.xxl, fontWeight: '700', color: Colors.textPrimary },
   countBadge: {
     borderWidth: 1,
     borderColor: Colors.primary + '44',
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 4,
   },
-  countBadgeText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '800' },
+  countBadgeText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '600' },
   tabRow: { gap: Spacing.xs, paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm },
   tab: {
     borderWidth: 1,
@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
   },
   cardHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.md },
   cardTitleBlock: { flex: 1, gap: 3 },
-  productName: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800' },
+  productName: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
   productMeta: { color: Colors.textMuted, fontSize: FontSize.sm },
   statusBadge: {
     borderWidth: 1,
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 4,
   },
-  statusBadgeText: { fontSize: FontSize.xs, fontWeight: '800' },
+  statusBadgeText: { fontSize: FontSize.xs, fontWeight: '600' },
   status_primary: { backgroundColor: Colors.primary50, borderColor: Colors.primary + '44' },
   status_warning: { backgroundColor: Colors.warning50, borderColor: Colors.warning + '55' },
   status_success: { backgroundColor: Colors.success50, borderColor: Colors.success + '55' },
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   metricLabel: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700' },
-  metricValue: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '900', marginTop: 2 },
+  metricValue: { ...NumberText, color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700', marginTop: 2 },
   requestMeta: { color: Colors.textMuted, fontSize: FontSize.xs },
   actionRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: Spacing.sm },
   primaryAction: {
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingVertical: 8,
   },
-  primaryActionText: { color: Colors.white, fontSize: FontSize.sm, fontWeight: '800' },
+  primaryActionText: { color: Colors.white, fontSize: FontSize.sm, fontWeight: '600' },
   cancelAction: {
     borderWidth: 1,
     borderColor: Colors.danger + '55',
@@ -396,13 +396,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingVertical: 8,
   },
-  cancelActionText: { color: Colors.danger700, fontSize: FontSize.sm, fontWeight: '800' },
+  cancelActionText: { color: Colors.danger700, fontSize: FontSize.sm, fontWeight: '600' },
   emptyState: { alignItems: 'center', paddingVertical: 72, paddingHorizontal: Spacing.xl },
-  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800', marginBottom: 6 },
+  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600', marginBottom: 6 },
   emptyDesc: { color: Colors.textMuted, fontSize: FontSize.sm, textAlign: 'center', lineHeight: 20 },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: Colors.overlay,
     justifyContent: 'flex-end',
   },
   modalSheet: {
@@ -421,10 +421,10 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginBottom: Spacing.sm,
   },
-  modalTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
-  modalProduct: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800' },
+  modalTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '700' },
+  modalProduct: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
   modalMeta: { color: Colors.textMuted, fontSize: FontSize.sm, marginTop: -Spacing.sm },
-  fieldLabel: { color: Colors.textSecondary, fontSize: FontSize.sm, fontWeight: '800' },
+  fieldLabel: { color: Colors.textSecondary, fontSize: FontSize.sm, fontWeight: '600' },
   input: {
     borderWidth: 1,
     borderColor: Colors.border,
@@ -445,25 +445,25 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     padding: Spacing.md,
   },
-  estimateLabel: { color: Colors.primary700, fontSize: FontSize.sm, fontWeight: '800' },
-  estimateValue: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
+  estimateLabel: { color: Colors.primary700, fontSize: FontSize.sm, fontWeight: '600' },
+  estimateValue: { ...NumberText, color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '700' },
   modalActions: { flexDirection: 'row', gap: Spacing.sm },
   secondaryButton: {
     flex: 1,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingVertical: Spacing.md,
   },
-  secondaryButtonText: { color: Colors.textSecondary, fontSize: FontSize.md, fontWeight: '800' },
+  secondaryButtonText: { color: Colors.textSecondary, fontSize: FontSize.md, fontWeight: '600' },
   submitButton: {
     flex: 2,
     alignItems: 'center',
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingVertical: Spacing.md,
   },
-  submitButtonText: { color: Colors.white, fontSize: FontSize.md, fontWeight: '900' },
+  submitButtonText: { color: Colors.white, fontSize: FontSize.md, fontWeight: '700' },
 });
 

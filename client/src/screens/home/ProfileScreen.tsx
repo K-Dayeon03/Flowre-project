@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   logoutBtn: {
     width: '100%',
     height: 52,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.error,
     alignItems: 'center',

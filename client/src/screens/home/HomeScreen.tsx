@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { Colors, FontSize, Radius, Spacing } from '../../constants/theme';
+import { Colors, FontSize, Radius, Spacing, NumberText } from '../../constants/theme';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useScheduleStore } from '../../store/useScheduleStore';
 import { useChatStore } from '../../store/useChatStore';
@@ -889,14 +889,14 @@ const styles = StyleSheet.create({
   topKicker: {
     fontSize: 10,
     color: DashboardColors.faint,
-    fontWeight: '900',
+    fontWeight: '700',
     letterSpacing: 0,
   },
   topTitle: {
     marginTop: 3,
     fontSize: FontSize.lg,
     color: DashboardColors.ink,
-    fontWeight: '900',
+    fontWeight: '700',
     lineHeight: 23,
   },
   topSubtitle: {
@@ -927,7 +927,7 @@ const styles = StyleSheet.create({
   liveText: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   summaryRow: {
     flexDirection: 'row',
@@ -972,7 +972,7 @@ const styles = StyleSheet.create({
   quickActionTitle: {
     color: DashboardColors.ink,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   quickActionSub: {
     color: DashboardColors.muted,
@@ -983,7 +983,7 @@ const styles = StyleSheet.create({
   quickActionArrow: {
     color: DashboardColors.gray,
     fontSize: FontSize.lg,
-    fontWeight: '900',
+    fontWeight: '700',
     lineHeight: 20,
   },
   managerMini: {
@@ -1011,13 +1011,14 @@ const styles = StyleSheet.create({
   managerMiniLabel: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   managerMiniValue: {
+    ...NumberText,
     marginTop: 2,
     color: DashboardColors.ink,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   managerMiniValueOpen: {
     color: Colors.success,
@@ -1028,7 +1029,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.sm,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
   },
   managerMiniButtonOpen: {
     backgroundColor: DashboardColors.grayDark,
@@ -1039,7 +1040,7 @@ const styles = StyleSheet.create({
   managerMiniButtonText: {
     color: DashboardColors.ink,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   favoriteDock: {
     flexGrow: 1,
@@ -1056,7 +1057,7 @@ const styles = StyleSheet.create({
   favoriteDockTitle: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   favoriteDockList: {
     flexDirection: 'row',
@@ -1071,7 +1072,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.xs,
     paddingHorizontal: Spacing.sm,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     backgroundColor: DashboardColors.surface,
     borderWidth: 1,
     borderColor: DashboardColors.line,
@@ -1081,7 +1082,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
     color: DashboardColors.ink,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   metricCard: {
     flex: 1,
@@ -1107,15 +1108,16 @@ const styles = StyleSheet.create({
     backgroundColor: DashboardColors.graySoft,
   },
   metricValue: {
+    ...NumberText,
     color: DashboardColors.grayDark,
     fontSize: 24,
-    fontWeight: '900',
+    fontWeight: '700',
     marginTop: 10,
   },
   metricLabel: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
     marginTop: 2,
   },
   metricSub: {
@@ -1144,7 +1146,7 @@ const styles = StyleSheet.create({
   metricDelta: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
     paddingBottom: 1,
   },
   dashboardGrid: {
@@ -1211,10 +1213,10 @@ const styles = StyleSheet.create({
   queueFilterText: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   queueFilterTextActive: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
   },
   queueList: {
     gap: Spacing.sm,
@@ -1243,7 +1245,7 @@ const styles = StyleSheet.create({
   queueTitle: {
     color: DashboardColors.ink,
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   queueMeta: {
     marginTop: 2,
@@ -1252,10 +1254,11 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   queueValue: {
+    ...NumberText,
     minWidth: 58,
     textAlign: 'right',
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   statusStrip: {
     flexDirection: 'row',
@@ -1278,7 +1281,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
     backgroundColor: DashboardColors.gray,
   },
-  statusValue: { color: DashboardColors.grayDark, fontSize: FontSize.xxl, fontWeight: '900' },
+  statusValue: { ...NumberText, color: DashboardColors.grayDark, fontSize: FontSize.xxl, fontWeight: '700' },
   statusLabel: {
     marginTop: 2,
     color: DashboardColors.muted,
@@ -1299,14 +1302,15 @@ const styles = StyleSheet.create({
     backgroundColor: DashboardColors.surfaceSoft,
   },
   supportMetricValue: {
+    ...NumberText,
     fontSize: FontSize.xl,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   supportMetricLabel: {
     marginTop: 2,
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   asStatusBlock: {
     marginTop: Spacing.md,
@@ -1349,7 +1353,7 @@ const styles = StyleSheet.create({
   asLegendText: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   supportProgress: {
     height: 7,
@@ -1379,15 +1383,16 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   slaValue: {
+    ...NumberText,
     color: DashboardColors.grayDark,
     fontSize: FontSize.xxl,
-    fontWeight: '900',
+    fontWeight: '700',
     lineHeight: 38,
   },
   slaDelta: {
     color: Colors.success,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
     paddingBottom: 6,
   },
   slaDeltaDanger: {
@@ -1408,7 +1413,7 @@ const styles = StyleSheet.create({
   inquiryPreviewLabel: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
     marginBottom: Spacing.xs,
   },
   inquiryPreviewRow: {
@@ -1424,7 +1429,7 @@ const styles = StyleSheet.create({
   inquiryPreviewTitle: {
     color: DashboardColors.ink,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inquiryPreviewMeta: {
     marginTop: 2,
@@ -1461,14 +1466,14 @@ const styles = StyleSheet.create({
   },
   updateKicker: {
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
     color: DashboardColors.grayDark,
     letterSpacing: 0,
   },
   updateTitle: {
     fontSize: FontSize.md,
     color: DashboardColors.ink,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   updateText: {
     marginTop: Spacing.xs,
@@ -1479,7 +1484,7 @@ const styles = StyleSheet.create({
   updateLink: {
     color: DashboardColors.grayDark,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   updateChatRow: {
     minHeight: 36,
@@ -1494,14 +1499,14 @@ const styles = StyleSheet.create({
     width: 28,
     color: DashboardColors.grayDark,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   updateChatName: {
     flex: 1,
     minWidth: 0,
     color: DashboardColors.ink,
     fontSize: FontSize.sm,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   favoriteMark: {
     width: 8,
@@ -1521,7 +1526,7 @@ const styles = StyleSheet.create({
   },
   typeBar: { width: 4, alignSelf: 'stretch', backgroundColor: DashboardColors.lineStrong },
   scheduleInfo: { flex: 1, padding: Spacing.sm + 4 },
-  scheduleTitle: { fontSize: FontSize.md, fontWeight: '800', color: DashboardColors.ink },
+  scheduleTitle: { fontSize: FontSize.md, fontWeight: '600', color: DashboardColors.ink },
   scheduleDue: { fontSize: FontSize.xs, color: DashboardColors.muted, marginTop: 2 },
   chartGrid: {
     gap: Spacing.md,
@@ -1549,10 +1554,11 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   trendValue: {
+    ...NumberText,
     height: 16,
     color: DashboardColors.grayDark,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   trendTrack: {
     width: '100%',
@@ -1573,14 +1579,14 @@ const styles = StyleSheet.create({
     height: 14,
     color: DashboardColors.faint,
     fontSize: 9,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   chartEmpty: {
     minHeight: 120,
     textAlignVertical: 'center',
     color: DashboardColors.muted,
     fontSize: FontSize.sm,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   storeIssueList: {
     gap: Spacing.md,
@@ -1600,12 +1606,13 @@ const styles = StyleSheet.create({
     minWidth: 0,
     color: DashboardColors.ink,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   storeIssueCount: {
+    ...NumberText,
     color: DashboardColors.grayDark,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   storeIssueTrack: {
     height: 10,
@@ -1641,7 +1648,7 @@ const styles = StyleSheet.create({
   footerBrandText: {
     color: DashboardColors.grayDark,
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   footerSubText: {
     color: DashboardColors.muted,
@@ -1662,12 +1669,12 @@ const styles = StyleSheet.create({
   footerMetaText: {
     color: DashboardColors.muted,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   footerDivider: {
     color: DashboardColors.faint,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   toggleDisabled: { opacity: 0.5 },
 });

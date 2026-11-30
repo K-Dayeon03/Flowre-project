@@ -447,7 +447,7 @@ export default function EmployeeManageScreen() {
                   <Text style={styles.cancelBtnText}>취소</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.submitBtn} onPress={handleCreate} disabled={saving}>
-                  {saving ? <ActivityIndicator color={Colors.textPrimary} /> : <Text style={styles.submitBtnText}>발급</Text>}
+                  {saving ? <ActivityIndicator color={Colors.onPrimary} /> : <Text style={styles.submitBtnText}>발급</Text>}
                 </TouchableOpacity>
               </View>
             </ScrollView>
@@ -492,7 +492,7 @@ export default function EmployeeManageScreen() {
                 <Text style={styles.cancelBtnText}>취소</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.submitBtn} onPress={handleUpdate} disabled={saving}>
-                {saving ? <ActivityIndicator color={Colors.textPrimary} /> : <Text style={styles.submitBtnText}>저장</Text>}
+                {saving ? <ActivityIndicator color={Colors.onPrimary} /> : <Text style={styles.submitBtnText}>저장</Text>}
               </TouchableOpacity>
             </View>
           </Pressable>
@@ -520,7 +520,7 @@ export default function EmployeeManageScreen() {
                 <Text style={styles.cancelBtnText}>취소</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.submitBtn} onPress={handlePasswordReset} disabled={saving}>
-                {saving ? <ActivityIndicator color={Colors.textPrimary} /> : <Text style={styles.submitBtnText}>초기화</Text>}
+                {saving ? <ActivityIndicator color={Colors.onPrimary} /> : <Text style={styles.submitBtnText}>초기화</Text>}
               </TouchableOpacity>
             </View>
           </Pressable>
@@ -567,14 +567,14 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.sm,
   },
   kicker: { fontSize: FontSize.xs, color: Colors.textMuted, fontWeight: '700', letterSpacing: 1 },
-  title: { fontSize: FontSize.xxl, fontWeight: '900', color: Colors.textPrimary, marginTop: 2 },
+  title: { fontSize: FontSize.xxl, fontWeight: '700', color: Colors.textPrimary, marginTop: 2 },
   createFab: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
-  createFabText: { color: '#FFFFFF', fontWeight: '700', fontSize: FontSize.sm },
+  createFabText: { color: Colors.onPrimary, fontWeight: '700', fontSize: FontSize.sm },
 
   searchWrap: { paddingHorizontal: Spacing.md, marginBottom: Spacing.xs },
   searchInput: {
@@ -620,14 +620,14 @@ const styles = StyleSheet.create({
   codeRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, flexWrap: 'wrap' },
   codePill: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 3,
   },
-  codePillText: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700', fontFamily: 'monospace' },
+  codePillText: { color: Colors.onPrimary, fontSize: FontSize.sm, fontWeight: '700', fontFamily: 'monospace' },
   rolePill: {
     backgroundColor: Colors.surfaceMuted,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 3,
     borderWidth: 1,
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
   actionBtn: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 6,
     backgroundColor: Colors.surfaceMuted,
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
   deleteBtn: {
     borderWidth: 1,
     borderColor: Colors.error + '55',
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 6,
     backgroundColor: Colors.error + '10',
@@ -678,7 +678,7 @@ const styles = StyleSheet.create({
   emptyDesc: { fontSize: FontSize.sm, color: Colors.textMuted, textAlign: 'center' },
 
   // 모달 공통
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
+  backdrop: { flex: 1, backgroundColor: Colors.overlay, justifyContent: 'flex-end' },
   sheet: {
     backgroundColor: Colors.surface,
     borderTopLeftRadius: Radius.xl,
@@ -697,7 +697,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginBottom: Spacing.sm,
   },
-  sheetTitle: { fontSize: FontSize.lg, fontWeight: '800', color: Colors.textPrimary },
+  sheetTitle: { fontSize: FontSize.lg, fontWeight: '600', color: Colors.textPrimary },
   sheetSubtitle: { fontSize: FontSize.sm, color: Colors.textMuted, marginTop: -Spacing.xs },
 
   fieldLabel: {
@@ -722,7 +722,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     padding: Spacing.sm,
     alignItems: 'center',
     backgroundColor: Colors.surfaceMuted,
@@ -740,7 +740,7 @@ const styles = StyleSheet.create({
   cancelBtn: {
     flex: 1,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
@@ -749,11 +749,11 @@ const styles = StyleSheet.create({
   submitBtn: {
     flex: 2,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     alignItems: 'center',
     backgroundColor: Colors.primary,
   },
-  submitBtnText: { color: '#FFFFFF', fontSize: FontSize.md, fontWeight: '700' },
+  submitBtnText: { color: Colors.onPrimary, fontSize: FontSize.md, fontWeight: '700' },
 
   // 로테이션 결과 패널
   resultPanel: {
@@ -766,7 +766,7 @@ const styles = StyleSheet.create({
     ...Shadow.raised,
   },
   resultIcon: { fontSize: 40 },
-  resultTitle: { fontSize: FontSize.lg, fontWeight: '800', color: Colors.textPrimary },
+  resultTitle: { fontSize: FontSize.lg, fontWeight: '600', color: Colors.textPrimary },
   resultName: { fontSize: FontSize.sm, color: Colors.textSecondary },
   resultCodeBox: {
     backgroundColor: Colors.primary + '10',
@@ -779,7 +779,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   resultCodeLabel: { fontSize: FontSize.xs, color: Colors.primary, fontWeight: '600' },
-  resultCode: { fontSize: FontSize.xl, fontWeight: '900', color: Colors.primary, fontFamily: 'monospace' },
+  resultCode: { fontSize: FontSize.xl, fontWeight: '700', color: Colors.primary, fontFamily: 'monospace' },
   resultMeta: { fontSize: FontSize.sm, color: Colors.textMuted },
   resultHint: {
     fontSize: FontSize.sm,

@@ -452,7 +452,7 @@ export default function ChatRoomListScreen() {
                 disabled={creating}
               >
                 {creating ? (
-                  <ActivityIndicator color={Colors.textPrimary} size="small" />
+                  <ActivityIndicator color={Colors.onPrimary} size="small" />
                 ) : (
                   <Text style={styles.modalConfirmText}>채팅하기</Text>
                 )}
@@ -493,7 +493,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontSize: FontSize.xl,
     color: Colors.textPrimary,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   headRight: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   screenCount: {
@@ -510,7 +510,7 @@ const styles = StyleSheet.create({
   editBtn: {
     paddingHorizontal: Spacing.sm,
     paddingVertical: Spacing.xs,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surfaceMuted,
@@ -566,10 +566,10 @@ const styles = StyleSheet.create({
     marginRight: Spacing.md,
   },
   avatarGroup: { backgroundColor: Colors.primary },
-  avatarText: { fontSize: FontSize.sm, fontWeight: '700', color: Colors.textPrimary },
+  avatarText: { fontSize: FontSize.sm, fontWeight: '700', color: Colors.onPrimary },
   roomInfo: { flex: 1 },
   roomTop: { flexDirection: 'row', alignItems: 'center', marginBottom: 3 },
-  roomName: { fontSize: FontSize.md, fontWeight: '800', color: Colors.textPrimary, flex: 1 },
+  roomName: { fontSize: FontSize.md, fontWeight: '600', color: Colors.textPrimary, flex: 1 },
   memberCount: { fontSize: FontSize.xs, color: Colors.textSecondary, marginRight: Spacing.sm },
   roomTime: { fontSize: FontSize.xs, color: Colors.textMuted },
   lastMessage: { fontSize: FontSize.sm, color: Colors.textSecondary },
@@ -602,7 +602,7 @@ const styles = StyleSheet.create({
   editBarBtn: {
     flex: 1,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
@@ -621,16 +621,16 @@ const styles = StyleSheet.create({
     right: Spacing.lg,
     width: 52,
     height: 52,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     ...Shadow.raised,
   },
-  fabText: { fontSize: 20, color: Colors.textPrimary, lineHeight: 24 },
+  fabText: { fontSize: 20, color: Colors.onPrimary, lineHeight: 24 },
 
   // 이름 수정 모달
-  renameOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
+  renameOverlay: { flex: 1, backgroundColor: Colors.overlay, justifyContent: 'flex-end' },
   renameSheet: {
     backgroundColor: Colors.surface,
     borderTopLeftRadius: Radius.lg,
@@ -653,7 +653,7 @@ const styles = StyleSheet.create({
   renameCancelBtn: {
     flex: 1,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -662,15 +662,15 @@ const styles = StyleSheet.create({
   renameConfirmBtn: {
     flex: 2,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     alignItems: 'center',
   },
   renameConfirmBtnDisabled: { opacity: 0.5 },
-  renameConfirmText: { fontSize: FontSize.md, color: Colors.textPrimary, fontWeight: '700' },
+  renameConfirmText: { fontSize: FontSize.md, color: Colors.onPrimary, fontWeight: '700' },
 
   // 새 채팅 모달
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(14, 86, 128, 0.34)', justifyContent: 'flex-end' },
+  modalOverlay: { flex: 1, backgroundColor: Colors.overlay, justifyContent: 'flex-end' },
   modalContent: {
     backgroundColor: Colors.surface,
     borderTopLeftRadius: Radius.lg,
@@ -730,11 +730,11 @@ const styles = StyleSheet.create({
   },
   memberNameRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
   hqBadge: { backgroundColor: Colors.primary, borderRadius: 3, paddingHorizontal: 5, paddingVertical: 1 },
-  hqBadgeText: { fontSize: 9, fontWeight: '700', color: Colors.textPrimary },
+  hqBadgeText: { fontSize: 9, fontWeight: '700', color: Colors.onPrimary },
   modalCancelBtn: {
     flex: 1,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -743,10 +743,10 @@ const styles = StyleSheet.create({
   modalConfirmBtn: {
     flex: 2,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     alignItems: 'center',
   },
   modalConfirmBtnDisabled: { opacity: 0.6 },
-  modalConfirmText: { fontSize: FontSize.md, color: Colors.textPrimary, fontWeight: '700' },
+  modalConfirmText: { fontSize: FontSize.md, color: Colors.onPrimary, fontWeight: '700' },
 });

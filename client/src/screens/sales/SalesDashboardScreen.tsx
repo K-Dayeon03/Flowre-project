@@ -12,7 +12,7 @@ import {
   View,
 } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
-import { Colors, FontSize, Radius, Shadow, Spacing } from '../../constants/theme';
+import { Colors, FontSize, Radius, Shadow, Spacing, NumberText } from '../../constants/theme';
 import { HourlySales, SalesSummary, salesApi, StoreSales } from '../../api/salesApi';
 import { useAuthStore } from '../../store/useAuthStore';
 
@@ -197,15 +197,15 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     paddingBottom: Spacing.sm,
   },
-  kicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '800', letterSpacing: 1 },
-  title: { color: Colors.textPrimary, fontSize: FontSize.xxl, fontWeight: '900' },
+  kicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '600', letterSpacing: 1 },
+  title: { color: Colors.textPrimary, fontSize: FontSize.xxl, fontWeight: '700' },
   uploadButton: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
-  uploadButtonText: { color: Colors.white, fontSize: FontSize.sm, fontWeight: '800' },
+  uploadButtonText: { color: Colors.white, fontSize: FontSize.sm, fontWeight: '600' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: Spacing.md, paddingBottom: 96, gap: Spacing.sm },
   stack: { gap: Spacing.md },
@@ -219,10 +219,10 @@ const styles = StyleSheet.create({
     gap: 4,
     ...Shadow.card,
   },
-  cardLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '800' },
-  cardValue: { color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '900' },
+  cardLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '600' },
+  cardValue: { ...NumberText, color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '700' },
   cardMeta: { color: Colors.textSecondary, fontSize: FontSize.sm },
-  rateText: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '800' },
+  rateText: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '600' },
   rateUp: { color: Colors.success700 },
   rateDown: { color: Colors.danger700 },
   panel: {
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: Spacing.sm,
   },
-  panelTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
+  panelTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '700' },
   panelMeta: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700' },
   hourlyRow: { alignItems: 'flex-end', gap: 8, paddingTop: Spacing.sm },
   hourBarItem: { alignItems: 'center', gap: 5, width: 24 },
@@ -267,11 +267,11 @@ const styles = StyleSheet.create({
     ...Shadow.card,
   },
   storeMain: { flex: 1, gap: 3 },
-  storeName: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800' },
+  storeName: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
   storeMeta: { color: Colors.textMuted, fontSize: FontSize.sm },
-  storeAmount: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
+  storeAmount: { ...NumberText, color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '700' },
   emptyState: { alignItems: 'center', paddingVertical: 48, paddingHorizontal: Spacing.xl },
-  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '800', marginBottom: 6 },
+  emptyTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '600', marginBottom: 6 },
   emptyDesc: { color: Colors.textMuted, fontSize: FontSize.sm, textAlign: 'center', lineHeight: 20 },
 });
 

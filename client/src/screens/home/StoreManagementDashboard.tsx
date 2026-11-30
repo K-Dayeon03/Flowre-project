@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import * as DocumentPicker from 'expo-document-picker';
-import { Colors, FontSize, Radius, Shadow, Spacing } from '../../constants/theme';
+import { Colors, FontSize, Radius, Shadow, Spacing, NumberText } from '../../constants/theme';
 import { AddressSearchResult, Store, StoreActivity, storeApi } from '../../api/storeApi';
 import { Schedule, ScheduleType, scheduleApi } from '../../api/scheduleApi';
 import { Notice, noticeApi } from '../../api/noticeApi';
@@ -3078,17 +3078,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  brandIconText: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '900' },
+  brandIconText: { color: Colors.onDark, fontSize: FontSize.sm, fontWeight: '700' },
   brandCopy: { flex: 1, minWidth: 0 },
-  brandTitle: { color: '#FFFFFF', fontSize: FontSize.lg, fontWeight: '900' },
-  brandSub: { color: '#64748B', fontSize: 10, fontWeight: '700', marginTop: 2 },
+  brandTitle: { color: Colors.onDark, fontSize: FontSize.lg, fontWeight: '700' },
+  brandSub: { color: Colors.onDarkMuted, fontSize: 10, fontWeight: '700', marginTop: 2 },
   navSection: {
     marginTop: 18,
   },
   navKicker: {
-    color: '#64748B',
+    color: Colors.onDarkMuted,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '700',
     marginBottom: 6,
     paddingHorizontal: Spacing.sm,
   },
@@ -3101,11 +3101,11 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 8,
   },
-  navItemActive: { backgroundColor: Colors.primary },
-  navDot: { width: 7, height: 7, borderRadius: Radius.full, backgroundColor: '#94A3B8', opacity: 0.65 },
-  navDotActive: { backgroundColor: '#FFFFFF', opacity: 1 },
-  navLabel: { flex: 1, color: '#94A3B8', fontSize: FontSize.sm, fontWeight: '700' },
-  navLabelActive: { color: '#FFFFFF', fontWeight: '900' },
+  navItemActive: { backgroundColor: Colors.surfaceDarkElevated },
+  navDot: { width: 7, height: 7, borderRadius: Radius.full, backgroundColor: Colors.sidebarTextMuted, opacity: 0.65 },
+  navDotActive: { backgroundColor: Colors.primary, opacity: 1 },
+  navLabel: { flex: 1, color: Colors.sidebarTextMuted, fontSize: FontSize.sm, fontWeight: '500' },
+  navLabelActive: { color: Colors.onDark, fontWeight: '600' },
   navBadge: {
     minWidth: 18,
     height: 18,
@@ -3116,12 +3116,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   navBadgeActive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+    backgroundColor: Colors.primary,
   },
   navBadgeText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: 9,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   sidebarAccountNav: {
     marginTop: 'auto',
@@ -3147,8 +3147,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '900' },
-  userName: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '800' },
+  avatarText: { color: Colors.onDark, fontSize: FontSize.sm, fontWeight: '700' },
+  userName: { color: Colors.onDark, fontSize: FontSize.sm, fontWeight: '600' },
   mobileNav: {
     maxHeight: 56,
     backgroundColor: Colors.sidebar,
@@ -3164,9 +3164,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mobileNavActive: { backgroundColor: Colors.primary },
-  mobileNavText: { color: '#94A3B8', fontSize: FontSize.sm, fontWeight: '700' },
-  mobileNavTextActive: { color: '#FFFFFF', fontWeight: '900' },
+  mobileNavActive: { backgroundColor: Colors.surfaceDarkElevated },
+  mobileNavText: { color: Colors.sidebarTextMuted, fontSize: FontSize.sm, fontWeight: '500' },
+  mobileNavTextActive: { color: Colors.onDark, fontWeight: '600' },
   content: { flex: 1 },
   contentInner: {
     width: '100%',
@@ -3192,7 +3192,7 @@ const styles = StyleSheet.create({
   topBarMeta: {
     color: Colors.textMuted,
     fontSize: FontSize.sm,
-    fontWeight: '800',
+    fontWeight: '600',
     marginTop: 4,
   },
   topBarActions: {
@@ -3212,21 +3212,21 @@ const styles = StyleSheet.create({
   searchIcon: {
     color: Colors.textSecondary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   searchPillText: {
     color: Colors.textSecondary,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   searchShortcut: {
     color: Colors.textMuted,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: Colors.border,
     borderRadius: 4,
     overflow: 'hidden',
     paddingHorizontal: 4,
     fontSize: 9,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   bellButton: {
     width: 32,
@@ -3239,7 +3239,7 @@ const styles = StyleSheet.create({
   bellText: {
     color: Colors.textSecondary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   bellDot: {
     position: 'absolute',
@@ -3265,26 +3265,26 @@ const styles = StyleSheet.create({
   },
   headerCopy: { flex: 1, minWidth: 180 },
   breadcrumb: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700' },
-  title: { color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '900', marginTop: 4 },
+  title: { color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '700', marginTop: 4 },
   subtitle: { color: Colors.textSecondary, fontSize: FontSize.sm, fontWeight: '600', marginTop: 2 },
-  sectionTitle: { color: Colors.textPrimary, fontSize: 24, fontWeight: '900', lineHeight: 30 },
+  sectionTitle: { color: Colors.textPrimary, fontSize: 24, fontWeight: '700', lineHeight: 30 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, flexWrap: 'wrap', justifyContent: 'flex-end' },
   outlineButton: {
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.borderStrong,
     backgroundColor: Colors.surface,
   },
-  outlineButtonText: { color: Colors.primary, fontSize: FontSize.sm, fontWeight: '900' },
+  outlineButtonText: { color: Colors.primary, fontSize: FontSize.sm, fontWeight: '700' },
   logoutButton: {
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
   },
-  logoutText: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '900' },
+  logoutText: { color: Colors.onPrimary, fontSize: FontSize.sm, fontWeight: '700' },
   profileHero: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -3304,10 +3304,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: Colors.primary,
   },
-  profileAvatarText: { color: '#FFFFFF', fontSize: FontSize.xxl, fontWeight: '900' },
+  profileAvatarText: { color: Colors.onPrimary, fontSize: FontSize.xxl, fontWeight: '700' },
   profileHeroCopy: { flex: 1, minWidth: 160 },
-  profileKicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '900' },
-  profileName: { color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '900', marginTop: 4 },
+  profileKicker: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700' },
+  profileName: { color: Colors.textPrimary, fontSize: FontSize.xl, fontWeight: '700', marginTop: 4 },
   profileMeta: { color: Colors.textSecondary, fontSize: FontSize.sm, fontWeight: '700', marginTop: 4 },
   profileInfoRow: {
     minHeight: 42,
@@ -3318,8 +3318,8 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.border,
     gap: Spacing.md,
   },
-  profileInfoLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '800' },
-  profileInfoValue: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '900', textAlign: 'right' },
+  profileInfoLabel: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '600' },
+  profileInfoValue: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700', textAlign: 'right' },
   loadingBox: {
     height: 240,
     alignItems: 'center',
@@ -3348,11 +3348,11 @@ const styles = StyleSheet.create({
   },
   kpiTop: { flexDirection: 'row-reverse', alignItems: 'flex-start', justifyContent: 'space-between', gap: Spacing.md },
   kpiCopy: { flex: 1, minWidth: 0 },
-  kpiLabel: { color: Colors.textSecondary, fontSize: FontSize.sm, fontWeight: '900', lineHeight: 18 },
+  kpiLabel: { color: Colors.textSecondary, fontSize: FontSize.sm, fontWeight: '700', lineHeight: 18 },
   kpiIndicator: { width: 8, height: 44, borderRadius: Radius.full },
   kpiValueRow: { alignItems: 'flex-end', justifyContent: 'center' },
-  kpiValue: { color: Colors.textPrimary, fontSize: 32, fontWeight: '900', lineHeight: 36 },
-  kpiUnit: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '800', marginTop: 6 },
+  kpiValue: { ...NumberText, color: Colors.textPrimary, fontSize: 32, fontWeight: '500', lineHeight: 36, letterSpacing: -0.6 },
+  kpiUnit: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '600', marginTop: 6 },
   figmaMiddleGrid: {
     gap: 18,
   },
@@ -3407,11 +3407,11 @@ const styles = StyleSheet.create({
   segmentedText: {
     color: Colors.textSecondary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   segmentedTextActive: {
     color: Colors.textPrimary,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   figmaScheduleRow: {
     minHeight: 62,
@@ -3438,7 +3438,7 @@ const styles = StyleSheet.create({
   figmaRowTitle: {
     color: Colors.textPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   figmaUnreadTitle: {
     color: Colors.textPrimary,
@@ -3454,7 +3454,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
     color: Colors.textMuted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   figmaChartList: {
     gap: 10,
@@ -3470,7 +3470,7 @@ const styles = StyleSheet.create({
     width: 78,
     color: Colors.textSecondary,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   figmaChartTrack: {
     flex: 1,
@@ -3478,14 +3478,14 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     overflow: 'hidden',
     position: 'relative',
-    backgroundColor: '#E2E8F0',
+    backgroundColor: Colors.border,
   },
   figmaChartTotal: {
     position: 'absolute',
     top: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: Colors.border,
   },
   figmaChartDone: {
     position: 'absolute',
@@ -3497,11 +3497,12 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
   },
   figmaChartValue: {
+    ...NumberText,
     width: 52,
     textAlign: 'right',
     color: Colors.textMuted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   weeklyChartBlock: {
     flex: 1,
@@ -3513,7 +3514,7 @@ const styles = StyleSheet.create({
   weeklyChartTitle: {
     color: Colors.textMuted,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
     marginBottom: 10,
   },
   weeklyChartArea: {
@@ -3530,7 +3531,7 @@ const styles = StyleSheet.create({
   weeklyAxisText: {
     color: Colors.textMuted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
     textAlign: 'right',
   },
   weeklyBars: {
@@ -3559,7 +3560,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: Colors.border,
   },
   weeklyBarDone: {
     position: 'absolute',
@@ -3574,7 +3575,7 @@ const styles = StyleSheet.create({
     marginTop: 9,
     color: Colors.textMuted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   weeklyLegend: {
     flexDirection: 'row',
@@ -3591,7 +3592,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 10,
     borderRadius: Radius.full,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: Colors.border,
   },
   weeklyLegendDone: {
     width: 24,
@@ -3602,7 +3603,7 @@ const styles = StyleSheet.create({
   weeklyLegendText: {
     color: Colors.textMuted,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   figmaNoticeRow: {
     minHeight: 70,
@@ -3642,15 +3643,15 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#94A3B8',
+    backgroundColor: Colors.sidebarTextMuted,
   },
   chatAvatarGroup: {
     backgroundColor: Colors.primary,
   },
   chatAvatarText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   figmaChatCopy: {
     flex: 1,
@@ -3662,10 +3663,10 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
     overflow: 'hidden',
     textAlign: 'center',
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     backgroundColor: Colors.primary,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '700',
     lineHeight: 18,
   },
   employeePreviewRow: {
@@ -3688,7 +3689,7 @@ const styles = StyleSheet.create({
   employeeAvatarText: {
     color: Colors.textSecondary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inlinePrimaryMini: {
     minHeight: 30,
@@ -3698,9 +3699,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   inlinePrimaryMiniText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inventoryTableHeader: {
     minHeight: 28,
@@ -3713,7 +3714,7 @@ const styles = StyleSheet.create({
   inventoryHeaderText: {
     color: Colors.textMuted,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inventoryPreviewRow: {
     minHeight: 58,
@@ -3732,7 +3733,7 @@ const styles = StyleSheet.create({
     width: 76,
     color: Colors.textMuted,
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   inventoryQtyCell: {
     width: 72,
@@ -3743,15 +3744,16 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   inventoryQty: {
+    ...NumberText,
     color: Colors.textPrimary,
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inventoryStatus: {
     marginTop: 2,
     color: Colors.warning,
     fontSize: 9,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inventoryStatusDanger: {
     color: Colors.error,
@@ -3779,7 +3781,7 @@ const styles = StyleSheet.create({
   panelFooterText: {
     color: Colors.primary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   panel: {
     backgroundColor: Colors.surface,
@@ -3792,7 +3794,7 @@ const styles = StyleSheet.create({
   },
   compactPanel: { minHeight: 120 },
   panelHeader: { minHeight: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.sm },
-  panelTitle: { color: Colors.textPrimary, fontSize: 20, fontWeight: '900', lineHeight: 25 },
+  panelTitle: { color: Colors.textPrimary, fontSize: 20, fontWeight: '700', lineHeight: 25 },
   panelMeta: { color: Colors.textMuted, fontSize: 10, fontWeight: '700', marginTop: 2 },
   emptyText: { color: Colors.textMuted, fontSize: FontSize.sm, textAlign: 'center', paddingVertical: Spacing.xl },
   sectionStack: { gap: Spacing.md },
@@ -3844,7 +3846,7 @@ const styles = StyleSheet.create({
   categoryChip: {
     minHeight: 34,
     justifyContent: 'center',
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surfaceMuted,
@@ -3857,10 +3859,10 @@ const styles = StyleSheet.create({
   categoryChipText: {
     color: Colors.textSecondary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   categoryChipTextActive: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
   },
   searchInput: {
     backgroundColor: Colors.surface,
@@ -3889,14 +3891,14 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     minHeight: 48,
     justifyContent: 'center',
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     paddingHorizontal: Spacing.lg,
   },
   documentCreateButtonText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   formGrid: {
     flexDirection: 'row',
@@ -3995,12 +3997,12 @@ const styles = StyleSheet.create({
   },
   searchBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
   searchBtnText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.sm,
     fontWeight: '700',
   },
@@ -4079,9 +4081,9 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
   },
   primaryActionText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   actionRow: {
     flexDirection: 'row',
@@ -4101,7 +4103,7 @@ const styles = StyleSheet.create({
   filePickerTitle: {
     color: Colors.textPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   textAreaInline: {
     minHeight: 88,
@@ -4128,14 +4130,14 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
   },
   inlineCheckText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   inlineToggleText: {
     color: Colors.textPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   dataRow: {
     flexDirection: 'row',
@@ -4147,7 +4149,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   dataMain: { flex: 1, minWidth: 180 },
-  dataTitle: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '900' },
+  dataTitle: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700' },
   dataMeta: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700', marginTop: 2 },
   badge: {
     backgroundColor: Colors.accentLight,
@@ -4155,8 +4157,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 4,
   },
-  badgeText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '900' },
-  warningBadge: { backgroundColor: '#FEF3C7' },
+  badgeText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '700' },
+  warningBadge: { backgroundColor: Colors.warning50 },
   warningBadgeText: { color: Colors.warning },
   storeRow: {
     minHeight: 76,
@@ -4169,24 +4171,24 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   storeMain: { minWidth: 120, flex: 1.2 },
-  storeName: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '900' },
+  storeName: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700' },
   storeCode: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700', marginTop: 2 },
   statusPill: {
     paddingHorizontal: Spacing.sm,
     paddingVertical: 5,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     borderWidth: 1,
   },
   statusOpen: { backgroundColor: Colors.success + '14', borderColor: Colors.success },
   statusClosed: { backgroundColor: Colors.surfaceMuted, borderColor: Colors.borderStrong },
-  statusText: { fontSize: FontSize.xs, fontWeight: '900' },
+  statusText: { fontSize: FontSize.xs, fontWeight: '700' },
   statusOpenText: { color: Colors.success },
   statusClosedText: { color: Colors.textMuted },
   tableText: { color: Colors.textSecondary, fontSize: FontSize.xs, fontWeight: '700', minWidth: 72 },
   rateCell: { width: 110, flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
   rateTrack: { flex: 1, height: 7, backgroundColor: Colors.surfaceMuted, borderRadius: Radius.full, overflow: 'hidden' },
   rateFill: { height: 7, backgroundColor: Colors.primary, borderRadius: Radius.full },
-  rateText: { width: 34, color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '800', textAlign: 'right' },
+  rateText: { width: 34, color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '600', textAlign: 'right' },
   smallAction: {
     minWidth: 54,
     height: 32,
@@ -4198,7 +4200,7 @@ const styles = StyleSheet.create({
   openAction: { backgroundColor: Colors.primary },
   closeAction: { backgroundColor: Colors.error },
   disabled: { opacity: 0.55 },
-  smallActionText: { color: '#FFFFFF', fontSize: FontSize.xs, fontWeight: '900' },
+  smallActionText: { color: Colors.onPrimary, fontSize: FontSize.xs, fontWeight: '700' },
   statusGrid: { flexDirection: 'row', gap: Spacing.sm },
   statusCountCard: {
     flex: 1,
@@ -4208,17 +4210,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     alignItems: 'center',
   },
-  statusCountValue: { fontSize: FontSize.xl, fontWeight: '900' },
-  statusCountLabel: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '800', marginTop: 2 },
+  statusCountValue: { ...NumberText, fontSize: FontSize.xl, fontWeight: '700' },
+  statusCountLabel: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '600', marginTop: 2 },
   lowerGrid: { gap: Spacing.md },
   lowerGridWide: { flexDirection: 'row', alignItems: 'flex-start' },
   chartPanel: { flex: 2 },
   recentPanel: { flex: 1 },
   chartRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 30 },
-  chartLabel: { width: 74, color: Colors.textSecondary, fontSize: FontSize.xs, fontWeight: '800' },
+  chartLabel: { width: 74, color: Colors.textSecondary, fontSize: FontSize.xs, fontWeight: '600' },
   chartTrack: { flex: 1, height: 14, backgroundColor: Colors.surfaceMuted, borderRadius: Radius.sm, overflow: 'hidden' },
   chartDone: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: Colors.accent },
-  chartValue: { width: 52, color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '800', textAlign: 'right' },
+  chartValue: { ...NumberText, width: 52, color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '600', textAlign: 'right' },
   scheduleRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -4228,7 +4230,7 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.border,
   },
   scheduleInfo: { flex: 1, minWidth: 0 },
-  scheduleTitle: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '900' },
+  scheduleTitle: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700' },
   doneSchedule: { color: Colors.textMuted, textDecorationLine: 'line-through' },
   scheduleMeta: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700', marginTop: 2 },
   scheduleBadge: {
@@ -4237,7 +4239,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.sm,
     backgroundColor: Colors.accentLight,
   },
-  scheduleBadgeText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '900' },
+  scheduleBadgeText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '700' },
   supportRow: {
     minHeight: 58,
     flexDirection: 'row',
@@ -4248,7 +4250,7 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
   supportMain: { flex: 1, minWidth: 140 },
-  supportTitle: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '900' },
+  supportTitle: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700' },
   supportMeta: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700', marginTop: 3 },
   supportFaqList: {
     gap: Spacing.sm,
@@ -4270,19 +4272,19 @@ const styles = StyleSheet.create({
     minWidth: 42,
     color: Colors.primary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   supportFaqQuestion: {
     flex: 1,
     minWidth: 0,
     color: Colors.textPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   supportFaqToggle: {
     color: Colors.primary,
     fontSize: FontSize.lg,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   supportFaqAnswer: {
     marginTop: Spacing.sm,
@@ -4307,7 +4309,7 @@ const styles = StyleSheet.create({
   supportPostType: {
     color: Colors.primary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
     marginBottom: 4,
   },
   supportFaqPanel: {
@@ -4328,8 +4330,8 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     justifyContent: 'space-between',
   },
-  asStatusLabel: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '900' },
-  asStatusValue: { fontSize: FontSize.xxl, fontWeight: '900' },
+  asStatusLabel: { color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700' },
+  asStatusValue: { ...NumberText, fontSize: FontSize.xxl, fontWeight: '700' },
   asProgressTrack: {
     height: 10,
     borderRadius: Radius.full,
@@ -4367,13 +4369,13 @@ const styles = StyleSheet.create({
   unreadBadge: {
     marginLeft: 'auto',
     backgroundColor: Colors.primary,
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     borderRadius: Radius.full,
     overflow: 'hidden',
     paddingHorizontal: Spacing.sm,
     paddingVertical: 2,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   messageHeader: {
     flexDirection: 'row',
@@ -4404,10 +4406,10 @@ const styles = StyleSheet.create({
     padding: Spacing.sm,
   },
   messageBubbleMine: { backgroundColor: Colors.primary },
-  messageSender: { color: Colors.textPrimary, fontSize: FontSize.xs, fontWeight: '900', marginBottom: 2 },
-  messageSenderMine: { color: '#FFFFFF' },
+  messageSender: { color: Colors.textPrimary, fontSize: FontSize.xs, fontWeight: '700', marginBottom: 2 },
+  messageSenderMine: { color: Colors.onPrimary },
   messageText: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '600' },
-  messageTextMine: { color: '#FFFFFF' },
+  messageTextMine: { color: Colors.onPrimary },
   messageTime: { color: Colors.textMuted, fontSize: FontSize.xs, marginTop: 4 },
   messageTimeMine: { color: Colors.sidebarText },
   messageInputRow: {
@@ -4428,11 +4430,11 @@ const styles = StyleSheet.create({
   },
   sendButton: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
   },
-  sendButtonText: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '900' },
+  sendButtonText: { color: Colors.onPrimary, fontSize: FontSize.sm, fontWeight: '700' },
   splitGrid: { flexDirection: 'row', gap: Spacing.md },
   splitGridStack: { flexDirection: 'column' },
   listPanel: { width: 320, maxWidth: '100%', gap: Spacing.sm },
@@ -4454,10 +4456,10 @@ const styles = StyleSheet.create({
     borderRadius: Radius.sm,
   },
   detailDate: { marginLeft: 'auto', color: Colors.textMuted, fontSize: FontSize.xs, fontWeight: '700' },
-  detailTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '900', marginTop: Spacing.sm },
+  detailTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '700', marginTop: Spacing.sm },
   divider: { height: 1, backgroundColor: Colors.border, marginVertical: Spacing.md },
   detailBody: { color: Colors.textSecondary, fontSize: FontSize.md, lineHeight: 22 },
-  quantityText: { minWidth: 58, textAlign: 'right', color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
+  quantityText: { minWidth: 58, textAlign: 'right', color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '700' },
   warningText: { color: Colors.warning },
   errorText: { color: Colors.error },
   loadMoreButton: {
@@ -4471,7 +4473,7 @@ const styles = StyleSheet.create({
   loadMoreButtonText: {
     color: Colors.primary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   paginationMeta: {
     borderTopWidth: 1,
@@ -4480,12 +4482,12 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     color: Colors.textMuted,
     fontSize: FontSize.xs,
-    fontWeight: '800',
+    fontWeight: '600',
     textAlign: 'center',
   },
   filterRow: { flexDirection: 'row', gap: Spacing.sm, flexWrap: 'wrap', alignItems: 'center' },
   filterButton: {
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surface,
@@ -4493,12 +4495,12 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
   },
   filterButtonActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  filterText: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '900' },
-  filterTextActive: { color: '#FFFFFF' },
+  filterText: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '700' },
+  filterTextActive: { color: Colors.onPrimary },
   filterRefresh: { marginLeft: 'auto', paddingHorizontal: Spacing.sm, paddingVertical: Spacing.sm },
   schedulePageTop: { alignItems: 'flex-end' },
   sectionMetaRow: { alignItems: 'flex-end' },
-  schedulePageDate: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '800' },
+  schedulePageDate: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '600' },
   scheduleDesktopGrid: { flexDirection: 'row', gap: Spacing.md, alignItems: 'stretch' },
   scheduleDesktopGridMobile: { flexDirection: 'column' },
   scheduleManagementGrid: {
@@ -4525,7 +4527,7 @@ const styles = StyleSheet.create({
     minHeight: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surface,
@@ -4601,12 +4603,12 @@ const styles = StyleSheet.create({
     ...Shadow.card,
   },
   scheduleCalendarHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.lg },
-  scheduleCalendarTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
+  scheduleCalendarTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '700' },
   calendarNavControls: { flexDirection: 'row', gap: Spacing.sm },
   calendarNavButton: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.full },
-  calendarNavText: { color: Colors.textMuted, fontSize: FontSize.xl, fontWeight: '900', lineHeight: 26 },
+  calendarNavText: { color: Colors.textMuted, fontSize: FontSize.xl, fontWeight: '700', lineHeight: 26 },
   calendarWeekRow: { flexDirection: 'row', marginBottom: Spacing.md },
-  calendarWeekText: { flex: 1, textAlign: 'center', color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '900' },
+  calendarWeekText: { flex: 1, textAlign: 'center', color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '700' },
   calendarGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   calendarDayBlank: { width: `${100 / 7}%`, aspectRatio: 1.08 },
   calendarDay: {
@@ -4617,8 +4619,8 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
   },
   calendarDaySelected: { backgroundColor: Colors.primary },
-  calendarDayText: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
-  calendarDayTextSelected: { color: '#FFFFFF' },
+  calendarDayText: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '700' },
+  calendarDayTextSelected: { color: Colors.onPrimary },
   calendarDot: { width: 3, height: 3, borderRadius: Radius.full, backgroundColor: Colors.primary, marginTop: 3 },
   calendarDotSelected: { backgroundColor: Colors.surface },
   scheduleTimelineCard: {
@@ -4638,7 +4640,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
     paddingHorizontal: Spacing.lg,
   },
-  scheduleTimelineTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
+  scheduleTimelineTitle: { color: Colors.textPrimary, fontSize: FontSize.lg, fontWeight: '700' },
   timelineLoading: { minHeight: 160, alignItems: 'center', justifyContent: 'center' },
   scheduleTimelineRow: {
     minHeight: 78,
@@ -4649,24 +4651,24 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
     paddingHorizontal: Spacing.lg,
   },
-  scheduleTimelineTime: { width: 64, color: Colors.textMuted, fontSize: FontSize.md, fontWeight: '900' },
+  scheduleTimelineTime: { width: 64, color: Colors.textMuted, fontSize: FontSize.md, fontWeight: '700' },
   scheduleTimelineLine: { width: 2, height: 46, backgroundColor: Colors.borderStrong },
   scheduleTimelineLineDone: { backgroundColor: Colors.accent },
   scheduleTimelineMain: { flex: 1, minWidth: 120 },
-  scheduleTimelineItemTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
-  scheduleTimelineAssignee: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '800', marginTop: 4 },
+  scheduleTimelineItemTitle: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '700' },
+  scheduleTimelineAssignee: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '600', marginTop: 4 },
   scheduleTimelineItemDone: { color: Colors.textMuted },
-  scheduleDoneIcon: { color: Colors.accent, fontSize: 26, fontWeight: '900', width: 48, textAlign: 'center' },
+  scheduleDoneIcon: { color: Colors.accent, fontSize: 26, fontWeight: '700', width: 48, textAlign: 'center' },
   scheduleCompleteButton: {
     minWidth: 58,
     alignItems: 'center',
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     paddingHorizontal: Spacing.sm,
     paddingVertical: Spacing.xs,
   },
-  scheduleCompleteButtonText: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '900' },
+  scheduleCompleteButtonText: { color: Colors.textMuted, fontSize: FontSize.sm, fontWeight: '700' },
   doneRow: { opacity: 0.62 },
   smallOutlineAction: {
     borderWidth: 1,
@@ -4675,7 +4677,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 5,
   },
-  smallOutlineActionText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '900' },
+  smallOutlineActionText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: '700' },
   smallDangerAction: {
     borderWidth: 1,
     borderColor: Colors.error + '55',
@@ -4684,5 +4686,5 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     backgroundColor: Colors.error + '10',
   },
-  smallDangerActionText: { color: Colors.error, fontSize: FontSize.xs, fontWeight: '900' },
+  smallDangerActionText: { color: Colors.error, fontSize: FontSize.xs, fontWeight: '700' },
 });

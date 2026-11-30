@@ -106,7 +106,7 @@ export default function PostcodeSearch({ visible, onClose, onSelected }: Postcod
             onSubmitEditing={handleSearch}
           />
           <TouchableOpacity style={styles.searchButton} onPress={handleSearch} disabled={loading} activeOpacity={0.82}>
-            {loading ? <ActivityIndicator color={Colors.textPrimary} /> : <Text style={styles.searchButtonText}>검색</Text>}
+            {loading ? <ActivityIndicator color={Colors.onPrimary} /> : <Text style={styles.searchButtonText}>검색</Text>}
           </TouchableOpacity>
         </View>
 
@@ -146,8 +146,8 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
     backgroundColor: Colors.surface,
   },
-  title: { fontSize: FontSize.lg, fontWeight: '800', color: Colors.textPrimary },
-  close: { fontSize: FontSize.md, color: Colors.textSecondary, fontWeight: '800' },
+  title: { fontSize: FontSize.lg, fontWeight: '600', color: Colors.textPrimary },
+  close: { fontSize: FontSize.md, color: Colors.textSecondary, fontWeight: '600' },
   searchBox: {
     flexDirection: 'row',
     gap: Spacing.sm,
@@ -169,16 +169,16 @@ const styles = StyleSheet.create({
   },
   searchButton: {
     minWidth: 72,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.textPrimary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.md,
   },
   searchButtonText: {
-    color: Colors.textPrimary,
+    color: Colors.onPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   errorText: {
     marginHorizontal: Spacing.md,
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   roadAddress: {
     color: Colors.textPrimary,
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   jibunAddress: {
     color: Colors.textSecondary,
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   arrow: {
     color: Colors.textMuted,
     fontSize: FontSize.xxl,
-    fontWeight: '900',
+    fontWeight: '700',
     marginLeft: Spacing.sm,
   },
 });

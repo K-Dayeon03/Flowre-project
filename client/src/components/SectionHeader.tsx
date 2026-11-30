@@ -49,13 +49,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: FontSize.lg,
-    fontWeight: '800',
+    fontWeight: '600',
     color: Colors.textPrimary,
   },
   actionButton: {
     paddingHorizontal: Spacing.sm,
     paddingVertical: 4,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.accentLight,
     borderWidth: 1,
     borderColor: Colors.border,

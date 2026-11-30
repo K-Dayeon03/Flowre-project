@@ -212,7 +212,7 @@ export default function DocumentUploadScreen({ navigation, route }: Props) {
           activeOpacity={0.85}
         >
           {loading ? (
-            <ActivityIndicator color={Colors.textPrimary} />
+            <ActivityIndicator color={Colors.onPrimary} />
           ) : (
             <Text style={styles.uploadBtnText}>{isEdit ? '수정 저장' : '업로드'}</Text>
           )}
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.xl,
     gap: Spacing.xs,
   },
-  fileEmptyIcon: { fontSize: FontSize.md, color: Colors.primary, fontWeight: '800' },
+  fileEmptyIcon: { fontSize: FontSize.md, color: Colors.primary, fontWeight: '600' },
   fileEmptyText: { fontSize: FontSize.md, color: Colors.textSecondary, fontWeight: '500' },
   fileEmptySubText: { fontSize: FontSize.sm, color: Colors.textMuted },
   field: { marginBottom: Spacing.lg },
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
   categoryBtn: {
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surfaceMuted,
@@ -289,11 +289,11 @@ const styles = StyleSheet.create({
   },
   uploadBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',
   },
   uploadBtnDisabled: { opacity: 0.6 },
-  uploadBtnText: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '900' },
+  uploadBtnText: { color: Colors.onPrimary, fontSize: FontSize.md, fontWeight: '700' },
 });

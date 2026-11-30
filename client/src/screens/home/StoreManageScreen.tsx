@@ -249,7 +249,7 @@ export default function StoreManageScreen() {
             activeOpacity={0.8}
           >
             {saving ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={Colors.onPrimary} />
             ) : (
               <Text style={styles.createButtonText}>{editingStore ? '수정 저장' : '등록'}</Text>
             )}
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
   autoCodeTitle: {
     color: Colors.textPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   autoCodeDescription: {
     color: Colors.textSecondary,
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.md,
   },
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     paddingHorizontal: Spacing.sm,
     paddingVertical: Spacing.xs,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.surfaceMuted,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
   locationButtonText: {
     color: Colors.textPrimary,
     fontSize: FontSize.sm,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   locationMeta: {
     color: Colors.textSecondary,
@@ -395,21 +395,21 @@ const styles = StyleSheet.create({
   },
   createButton: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',
   },
   disabledButton: { opacity: 0.6 },
   createButtonText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.md,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   cancelButton: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     height: 44,
     justifyContent: 'center',
     alignItems: 'center',
@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     color: Colors.textSecondary,
     fontSize: FontSize.sm,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   errorText: {
     color: Colors.error,
@@ -453,7 +453,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   codeText: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontSize: FontSize.sm,
     fontWeight: '700',
   },
@@ -483,13 +483,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 2,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
     marginTop: Spacing.xs,
   },
   editButton: {
     minHeight: 36,
     paddingHorizontal: Spacing.sm,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.surfaceMuted,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -499,6 +499,6 @@ const styles = StyleSheet.create({
   editButtonText: {
     color: Colors.textPrimary,
     fontSize: FontSize.xs,
-    fontWeight: '900',
+    fontWeight: '700',
   },
 });

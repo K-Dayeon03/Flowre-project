@@ -166,7 +166,7 @@ export default function EmployeeApprovalScreen() {
                   activeOpacity={0.8}
                 >
                   {processingId === item.id ? (
-                    <ActivityIndicator color={Colors.textPrimary} />
+                    <ActivityIndicator color={Colors.onPrimary} />
                   ) : (
                     <Text style={styles.approveText}>승인</Text>
                   )}
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
     ...Shadow.card,
   },
-  headerTitle: { fontSize: FontSize.xl, fontWeight: '900', color: Colors.textPrimary },
+  headerTitle: { fontSize: FontSize.xl, fontWeight: '700', color: Colors.textPrimary },
   headerSub: { fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: Spacing.xs, lineHeight: 18 },
   errorText: { color: Colors.error, fontSize: FontSize.xs, marginTop: Spacing.sm },
   successBanner: {
@@ -296,17 +296,17 @@ const styles = StyleSheet.create({
   actionButton: {
     flex: 1,
     height: 44,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
   },
   rejectButton: { backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.error },
   rejectText: { color: Colors.error, fontSize: FontSize.md, fontWeight: '700' },
   approveButton: { backgroundColor: Colors.primary },
-  approveText: { color: '#FFFFFF', fontSize: FontSize.md, fontWeight: '700' },
+  approveText: { color: Colors.onPrimary, fontSize: FontSize.md, fontWeight: '700' },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: Colors.overlay,
     justifyContent: 'center',
     padding: Spacing.lg,
   },
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     ...Shadow.raised,
   },
-  modalTitle: { fontSize: FontSize.lg, fontWeight: '900', color: Colors.textPrimary },
+  modalTitle: { fontSize: FontSize.lg, fontWeight: '700', color: Colors.textPrimary },
   modalSub: { fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: Spacing.xs },
   modalInput: {
     backgroundColor: Colors.surface,
@@ -333,10 +333,10 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   modalActions: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.md },
-  modalButton: { flex: 1, height: 44, borderRadius: Radius.md, justifyContent: 'center', alignItems: 'center' },
+  modalButton: { flex: 1, height: 44, borderRadius: Radius.pill, justifyContent: 'center', alignItems: 'center' },
   modalCancel: { backgroundColor: Colors.surfaceMuted, borderWidth: 1, borderColor: Colors.border },
   modalCancelText: { color: Colors.textSecondary, fontSize: FontSize.md, fontWeight: '600' },
   modalConfirm: { backgroundColor: Colors.error },
   modalApprove: { backgroundColor: Colors.primary },
-  modalConfirmText: { color: '#FFFFFF', fontSize: FontSize.md, fontWeight: '700' },
+  modalConfirmText: { color: Colors.onPrimary, fontSize: FontSize.md, fontWeight: '700' },
 });

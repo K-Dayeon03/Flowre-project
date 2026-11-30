@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Colors, FontSize, Spacing, Radius, Shadow } from '../../constants/theme';
+import { Colors, FontSize, Spacing, Radius, Shadow, NumberText } from '../../constants/theme';
 import { MainStackParamList } from '../../navigation/types';
 import Calendar, { MarkedDate } from '../../components/Calendar';
 import FilterBar from '../../components/FilterBar';
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontSize: FontSize.xl,
     color: Colors.textPrimary,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   screenCount: {
     color: Colors.textSecondary,
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     ...Shadow.card,
   },
   toggleText: { fontSize: FontSize.sm, color: Colors.textMuted, fontWeight: '600' },
-  toggleTextActive: { color: Colors.textPrimary, fontWeight: '800' },
+  toggleTextActive: { color: Colors.textPrimary, fontWeight: '600' },
   list: { padding: Spacing.md, paddingTop: 0, gap: Spacing.sm, paddingBottom: 88 },
   dateLabelRow: {
     flexDirection: 'row',
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xs,
   },
   dateLabel: { fontSize: FontSize.md, fontWeight: '600', color: Colors.textPrimary },
-  dateCount: { fontSize: FontSize.sm, color: Colors.textSecondary },
+  dateCount: { ...NumberText, fontSize: FontSize.sm, color: Colors.textSecondary },
   card: {
     backgroundColor: Colors.surface,
     borderRadius: Radius.md,
@@ -272,11 +272,11 @@ const styles = StyleSheet.create({
     ...Shadow.card,
   },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: Spacing.sm },
-  typeChip: { paddingHorizontal: Spacing.sm, paddingVertical: 3, borderRadius: Radius.full },
+  typeChip: { paddingHorizontal: Spacing.sm, paddingVertical: 3, borderRadius: Radius.pill },
   typeText: { fontSize: FontSize.xs, fontWeight: '600' },
   statusBadge: { paddingHorizontal: Spacing.sm, paddingVertical: 3, borderRadius: Radius.full },
   statusText: { fontSize: FontSize.xs, fontWeight: '600' },
-  cardTitle: { fontSize: FontSize.md, fontWeight: '800', color: Colors.textPrimary, marginBottom: Spacing.sm },
+  cardTitle: { fontSize: FontSize.md, fontWeight: '600', color: Colors.textPrimary, marginBottom: Spacing.sm },
   cardBottom: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.md },
   cardMeta: { fontSize: FontSize.sm, color: Colors.textSecondary },
   empty: { paddingVertical: 48, alignItems: 'center', gap: Spacing.sm },
@@ -288,11 +288,11 @@ const styles = StyleSheet.create({
     right: Spacing.lg,
     width: 52,
     height: 52,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     ...Shadow.raised,
   },
-  fabText: { color: Colors.textPrimary, fontSize: 28, lineHeight: 32 },
+  fabText: { color: Colors.onPrimary, fontSize: 28, lineHeight: 32 },
 });

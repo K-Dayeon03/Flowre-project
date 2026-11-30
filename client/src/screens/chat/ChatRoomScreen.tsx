@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
   },
   bubbleText: { fontSize: FontSize.md, color: Colors.textPrimary, lineHeight: 20 },
   bubbleTextMe: { color: Colors.textPrimary },
-  fileLabel: { fontSize: FontSize.xs, color: Colors.accent, fontWeight: '800', marginBottom: 2 },
+  fileLabel: { fontSize: FontSize.xs, color: Colors.accent, fontWeight: '600', marginBottom: 2 },
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   emptyMessages: { flex: 1, paddingTop: 80, alignItems: 'center' },
   emptyMessagesText: { fontSize: FontSize.md, color: Colors.textMuted },
@@ -365,7 +365,7 @@ const styles = StyleSheet.create({
   sendBtn: {
     width: 40,
     height: 40,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
   menuBtn: { paddingHorizontal: Spacing.sm, paddingVertical: 4 },
   menuIcon: { fontSize: 22, color: Colors.textPrimary, fontWeight: '700' },
 
-  menuOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', justifyContent: 'flex-start', alignItems: 'flex-end' },
+  menuOverlay: { flex: 1, backgroundColor: Colors.overlay, justifyContent: 'flex-start', alignItems: 'flex-end' },
   menuSheet: {
     marginTop: 56,
     marginRight: Spacing.md,
@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
   menuItemText: { fontSize: FontSize.md, color: Colors.textPrimary },
   menuItemDanger: { color: Colors.error },
 
-  renameOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
+  renameOverlay: { flex: 1, backgroundColor: Colors.overlay, justifyContent: 'flex-end' },
   renameSheet: {
     backgroundColor: Colors.surface,
     borderTopLeftRadius: Radius.lg,
@@ -420,7 +420,7 @@ const styles = StyleSheet.create({
   renameCancelBtn: {
     flex: 1,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -429,10 +429,10 @@ const styles = StyleSheet.create({
   renameConfirmBtn: {
     flex: 2,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.pill,
     backgroundColor: Colors.primary,
     alignItems: 'center',
   },
   renameConfirmBtnDisabled: { opacity: 0.5 },
-  renameConfirmText: { fontSize: FontSize.md, color: Colors.textPrimary, fontWeight: '700' },
+  renameConfirmText: { fontSize: FontSize.md, color: Colors.onPrimary, fontWeight: '700' },
 });

@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { useNavigation } from '@react-navigation/native';
-import { Colors, FontSize, Radius, Shadow, Spacing } from '../../constants/theme';
+import { Colors, FontSize, Radius, Shadow, Spacing, NumberText } from '../../constants/theme';
 import { InventoryItem } from '../../api/inventoryApi';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useInventoryStore } from '../../store/useInventoryStore';
@@ -909,7 +909,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: { gap: 2 },
   kicker: { fontSize: FontSize.xs, color: Colors.textMuted, fontWeight: '700', letterSpacing: 1 },
-  title: { fontSize: FontSize.xxl, fontWeight: '900', color: Colors.textPrimary },
+  title: { fontSize: FontSize.xxl, fontWeight: '700', color: Colors.textPrimary },
   headerRight: { alignItems: 'flex-end' },
   countBadge: {
     backgroundColor: Colors.primary + '18',
@@ -972,7 +972,7 @@ const styles = StyleSheet.create({
   chip: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: 5,
     backgroundColor: Colors.surface,
@@ -1005,18 +1005,18 @@ const styles = StyleSheet.create({
   reloadBtn: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
   reloadBtnText: { color: Colors.textSecondary, fontSize: FontSize.sm, fontWeight: '600' },
   uploadBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
-  uploadBtnText: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700' },
+  uploadBtnText: { color: Colors.onPrimary, fontSize: FontSize.sm, fontWeight: '700' },
 
   // 목록
   listContent: { paddingHorizontal: Spacing.md, paddingTop: 4, gap: Spacing.sm },
@@ -1053,7 +1053,7 @@ const styles = StyleSheet.create({
   },
   stockBadgeDanger: { backgroundColor: Colors.danger50, borderColor: Colors.danger + '55' },
   stockBadgeWarning: { backgroundColor: Colors.warning50, borderColor: Colors.warning + '55' },
-  stockBadgeText: { fontSize: FontSize.xs, fontWeight: '800' },
+  stockBadgeText: { fontSize: FontSize.xs, fontWeight: '600' },
   stockBadgeTextDanger: { color: Colors.danger700 },
   stockBadgeTextWarning: { color: Colors.warning700 },
   productName: { fontSize: FontSize.md, fontWeight: '700', color: Colors.textPrimary },
@@ -1086,7 +1086,7 @@ const styles = StyleSheet.create({
   },
   qtyBoxEmpty: { backgroundColor: Colors.error + '1A' },
   qtyBoxLow: { backgroundColor: Colors.warning + '1A' },
-  qtyNum: { fontSize: FontSize.sm, fontWeight: '800', color: Colors.success },
+  qtyNum: { ...NumberText, fontSize: FontSize.sm, fontWeight: '600', color: Colors.success },
   qtyNumEmpty: { color: Colors.error },
   qtyNumLow: { color: Colors.warning700 },
   stockMetaDanger: { color: Colors.danger700, fontWeight: '700' },
@@ -1095,11 +1095,11 @@ const styles = StyleSheet.create({
   cardActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: Spacing.sm },
   orderBtn: {
     backgroundColor: Colors.danger,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: 7,
   },
-  orderBtnText: { color: Colors.white, fontSize: FontSize.sm, fontWeight: '800' },
+  orderBtnText: { color: Colors.white, fontSize: FontSize.sm, fontWeight: '600' },
   minQtyBtn: {
     borderWidth: 1,
     borderColor: Colors.border,
@@ -1112,7 +1112,7 @@ const styles = StyleSheet.create({
   archiveBtn: {
     borderWidth: 1,
     borderColor: Colors.accent + '88',
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: 7,
     backgroundColor: Colors.accent + '12',
@@ -1120,11 +1120,11 @@ const styles = StyleSheet.create({
   archiveBtnText: { color: Colors.accent, fontSize: FontSize.sm, fontWeight: '700' },
   adjustBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: 7,
   },
-  adjustBtnText: { color: Colors.textPrimary, fontSize: FontSize.sm, fontWeight: '700' },
+  adjustBtnText: { color: Colors.onPrimary, fontSize: FontSize.sm, fontWeight: '700' },
 
   // 보관함 카드
   storageCard: {
@@ -1143,7 +1143,7 @@ const styles = StyleSheet.create({
   },
   labelPill: {
     backgroundColor: Colors.accent + '22',
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 3,
   },
@@ -1163,7 +1163,7 @@ const styles = StyleSheet.create({
   unarchiveBtn: {
     borderWidth: 1,
     borderColor: Colors.success + '66',
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: 6,
   },
@@ -1209,7 +1209,7 @@ const styles = StyleSheet.create({
   },
   txSignPlus: { backgroundColor: Colors.success + '1A' },
   txSignMinus: { backgroundColor: Colors.error + '1A' },
-  txSignText: { fontSize: FontSize.sm, fontWeight: '800', color: Colors.textPrimary },
+  txSignText: { fontSize: FontSize.sm, fontWeight: '600', color: Colors.textPrimary },
   txBody: { flex: 1, gap: 3 },
   txProductName: { fontSize: FontSize.md, fontWeight: '700', color: Colors.textPrimary },
   txMeta: { fontSize: FontSize.sm, color: Colors.textSecondary },
@@ -1219,7 +1219,7 @@ const styles = StyleSheet.create({
   // 모달
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: Colors.overlay,
     justifyContent: 'flex-end',
   },
   modalSheet: {
@@ -1238,7 +1238,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginBottom: Spacing.sm,
   },
-  modalTitle: { fontSize: FontSize.lg, fontWeight: '800', color: Colors.textPrimary },
+  modalTitle: { fontSize: FontSize.lg, fontWeight: '600', color: Colors.textPrimary },
   modalSubtitle: { fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: -Spacing.sm },
   modalHint: { fontSize: FontSize.sm, color: Colors.textMuted },
   modalHintBold: { fontWeight: '700', color: Colors.textPrimary },
@@ -1247,7 +1247,7 @@ const styles = StyleSheet.create({
   labelPickerChip: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: Radius.full,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.md,
     paddingVertical: 6,
     marginRight: Spacing.xs,
@@ -1302,7 +1302,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 4,
   },
-  qtyDisplayNum: { fontSize: FontSize.xxl, fontWeight: '900', color: Colors.textPrimary },
+  qtyDisplayNum: { ...NumberText, fontSize: FontSize.xxl, fontWeight: '700', color: Colors.textPrimary },
   qtyDisplayLabel: { fontSize: FontSize.md, color: Colors.textSecondary, fontWeight: '600' },
 
   // 수량 조정 미리보기
@@ -1335,7 +1335,7 @@ const styles = StyleSheet.create({
   cancelBtn: {
     flex: 1,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
@@ -1344,9 +1344,9 @@ const styles = StyleSheet.create({
   submitBtn: {
     flex: 2,
     paddingVertical: Spacing.md,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     alignItems: 'center',
     backgroundColor: Colors.primary,
   },
-  submitBtnText: { color: Colors.textPrimary, fontSize: FontSize.md, fontWeight: '700' },
+  submitBtnText: { color: Colors.onPrimary, fontSize: FontSize.md, fontWeight: '700' },
 });
